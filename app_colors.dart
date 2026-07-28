@@ -12,9 +12,12 @@ abstract class AppColors {
   // Accent & Brand Colors
   static const Color activeGreen = Color(0xFF9CC285);
   static const Color toggleGreen = Color(0xFF52B788);
+  static const Color darkGreen = Color(0xFF4D6A38);
   static const Color primaryButton = Color(0xFF0A0F1D);
 
   // Danger / Logout
   static const Color logoutBg = Color(0xFFFFE3E3);
   static const Color logoutText = Color(0xFFDC2626);
+
+  
 }
