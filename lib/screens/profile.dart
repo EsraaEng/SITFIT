@@ -54,7 +54,11 @@ class _profileState extends State<profile> {
           var userData = snapshot.data!.data() as Map<String, dynamic>;
 
           String name = userData['name'] ?? 'User';
-          String createdAt = userData['createdAt'] ?? '2020';
+          final created = userData['createdAt'];
+
+String createdAt = created is Timestamp
+    ? created.toDate().year.toString()
+    : created?.toString() ?? '2020';
           if (userData['createdAt'] != null) {
             if (userData['createdAt'] is Timestamp) {
               DateTime date = (userData['createdAt'] as Timestamp).toDate();

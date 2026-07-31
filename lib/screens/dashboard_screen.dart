@@ -29,7 +29,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  String _username = "User";
+  String _username = "username";
   double _sittingHours = 0;
   bool _chronicBackProblems = false;
 
@@ -39,11 +39,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
       if (user == null) return;
 
-      final doc = await _firestore.collection('users').doc(user.uid).get();
+      final doc = await _firestore.collection('usersdata').doc(user.uid).get();
 
       if (doc.exists) {
         setState(() {
-          _username = doc['username'] ?? "User";
+          _username = doc['username'] ?? "username";
           _sittingHours = (doc['sittingHours'] ?? 0).toDouble();
           _chronicBackProblems = doc['chronicBackProblems'] ?? false;
         });
@@ -187,7 +187,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               context,
               MaterialPageRoute(
             
-                builder: (context) =>profile(userId: 'userId',),
+                builder: (context) =>profile(userId: _auth.currentUser!.uid,  ),
               ),
             );
           } else {

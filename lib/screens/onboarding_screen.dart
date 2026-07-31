@@ -48,7 +48,7 @@ Future<void> _saveUserData() async {
       return;
     }
 
-    await _firestore.collection('users').doc(user.uid).set({
+    await _firestore.collection('usersdata').doc(user.uid).set({
       'username': _usernameController.text.trim(),
       'height': int.tryParse(_heightController.text) ?? 0,
       'weight': int.tryParse(_weightController.text) ?? 0,

@@ -63,8 +63,7 @@ flutter:
 
   assets:
 
-    - assets\images\sit_fit_logo.png
-    
+    - assets/images/
 
   
 
